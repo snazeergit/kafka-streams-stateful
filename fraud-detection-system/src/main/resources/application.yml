@@ -1,0 +1,21 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: fraud-detection-system
+
+  kafka:
+    source:
+      topic:
+        name: transaction-topic
+    destination:
+      topic:
+        name: fraud-alert-topic
+    bootstrap-servers: localhost:19092
+    streams:
+      application-id: fraud-detection-stream
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: com.booking.frauddetectionsystem.serde.TransactionSerde
+      state-dir: /Users/armaansyed/IdeaProjects/kafka-streams-methods/kafka-stream-logs
